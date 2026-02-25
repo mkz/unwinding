@@ -17,6 +17,12 @@
 #include <elf.h>
 #include <stdint.h>
 
+// ELFCOMPRESS_ZSTD was added in glibc 2.35 / newer kernel headers.
+// Provide a fallback for older toolchains (e.g., OHOS SDK).
+#ifndef ELFCOMPRESS_ZSTD
+#define ELFCOMPRESS_ZSTD 2
+#endif
+
 #include <memory>
 #include <string>
 #include <utility>

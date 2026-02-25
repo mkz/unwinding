@@ -20,6 +20,11 @@
 #include <sys/ptrace.h>
 #include <sys/uio.h>
 
+// NT_RISCV_VECTOR was added in Linux 6.1+ headers; not in older toolchains.
+#ifndef NT_RISCV_VECTOR
+#define NT_RISCV_VECTOR 0x901
+#endif
+
 #include <functional>
 #include <vector>
 
